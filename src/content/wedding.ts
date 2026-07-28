@@ -52,7 +52,6 @@ export interface WeddingContent {
   transfer: {
     title: string
     description: {
-      intro: string
       details: string
       note: string
     }
@@ -186,7 +185,6 @@ export const weddingContent = {
   transfer: {
     title: 'О дороге мы уже позаботились',
     description: {
-      intro: 'В день свадьбы мы уже будем ждать гостей на площадке.',
       details:
           'Для гостей будет организован трансфер до площадки и обратно после праздника.',
       note:
