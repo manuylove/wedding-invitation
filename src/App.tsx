@@ -1,6 +1,15 @@
 import { weddingContent } from './content'
 import { getInvitationFromUrl } from './invitations/lib'
-import { DressCode, Hero, PersonalMessage, TenYears, Timeline, Transfer, Venue } from './sections'
+import {
+  DressCode,
+  Footer,
+  Hero,
+  PersonalMessage,
+  TenYears,
+  Timeline,
+  Transfer,
+  Venue,
+} from './sections'
 
 const PERSONAL_MESSAGE_SECTION_ID = 'personal-message'
 const invitation = getInvitationFromUrl(window.location.search)
@@ -22,6 +31,7 @@ function App() {
       <Venue content={weddingContent.venue} />
       <Transfer content={weddingContent.transfer} />
       <DressCode content={weddingContent.dressCode} />
+      <Footer content={weddingContent.footer} />
     </main>
   )
 }

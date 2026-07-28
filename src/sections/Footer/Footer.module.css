@@ -1,0 +1,141 @@
+.footer {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  padding-block: clamp(var(--space-12), 6vw, var(--space-20));
+  color: var(--color-terminal-text);
+  background: var(--color-terminal);
+  font-family: var(--font-mono);
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgb(252 250 246 / 10%);
+}
+
+.footerGrid {
+  width: min(100%, 1080px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns:
+    minmax(13rem, 1.25fr)
+    minmax(12rem, 0.9fr)
+    minmax(8rem, 0.72fr)
+    minmax(5.5rem, 0.48fr)
+    minmax(13rem, 1fr);
+  gap: clamp(var(--space-6), 3vw, var(--space-10));
+  align-items: start;
+}
+
+.identity,
+.metaGroup,
+.madeBy {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+}
+
+.identity {
+  gap: var(--space-2);
+}
+
+.couple,
+.identityMeta {
+  margin: 0;
+}
+
+.couple {
+  color: var(--color-cotton);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.45;
+}
+
+.identityMeta {
+  color: rgb(212 212 212 / 70%);
+  font-size: clamp(0.82rem, 0.9vw, 0.92rem);
+  line-height: 1.45;
+}
+
+.metaGroup,
+.madeBy {
+  gap: var(--space-3);
+}
+
+.label {
+  color: rgb(212 212 212 / 50%);
+  font-size: clamp(0.72rem, 0.78vw, 0.8rem);
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+}
+
+.value,
+.roles {
+  color: rgb(252 250 246 / 86%);
+  font-size: clamp(0.86rem, 0.95vw, 0.96rem);
+  line-height: 1.5;
+}
+
+.value {
+  white-space: nowrap;
+}
+
+.roles {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.connector {
+  color: rgb(212 212 212 / 48%);
+  line-height: 1;
+}
+
+@media (max-width: 1024px) {
+  .footerGrid {
+    grid-template-columns: minmax(14rem, 1.4fr) minmax(8rem, 1fr) minmax(8rem, 1fr);
+    row-gap: var(--space-10);
+  }
+
+  .madeBy {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 720px) {
+  .footer {
+    padding-block: clamp(var(--space-10), 12vw, var(--space-16));
+  }
+
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .identity {
+    gap: var(--space-1);
+  }
+
+  .madeBy {
+    grid-column: auto;
+  }
+
+  .roles {
+    display: grid;
+    gap: var(--space-1);
+  }
+}
+
+@media (max-width: 390px) {
+  .footerGrid {
+    gap: var(--space-6);
+  }
+
+  .value,
+  .roles {
+    font-size: 0.84rem;
+  }
+}
