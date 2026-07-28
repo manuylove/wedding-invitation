@@ -97,16 +97,27 @@ export interface WeddingContent {
     handwritten: string
   }
   footer: {
-    siteName: string
     couple: string
     date: string
     city: string
-    project: string
-    status: string
-    version: string
-    madeWith: string
-    frontend: string
-    analyst: string
+    project: {
+      label: string
+      value: string
+    }
+    status: {
+      label: string
+      value: string
+    }
+    version: {
+      label: string
+      value: string
+    }
+    madeBy: {
+      label: string
+      firstRole: string
+      connector: string
+      secondRole: string
+    }
   }
 }
 
@@ -245,15 +256,26 @@ export const weddingContent = {
     handwritten: 'Миша проверил — всё отправилось',
   },
   footer: {
-    siteName: 'Red Thread',
-    couple: 'Егор & Полина',
+    couple: 'Егор & Полина ❤️',
     date: '03.10.2026',
     city: 'Томск',
-    project: 'wedding-invitation',
-    status: 'In love ❤️',
-    version: '1.0.0',
-    madeWith: 'Made with ❤️',
-    frontend: 'Frontend Developer',
-    analyst: 'System Analyst',
+    project: {
+      label: 'Project',
+      value: 'wedding-invitation',
+    },
+    status: {
+      label: 'Status',
+      value: 'In love ❤️',
+    },
+    version: {
+      label: 'Version',
+      value: '1.0.0',
+    },
+    madeBy: {
+      label: 'Made by',
+      firstRole: 'Frontend Developer',
+      connector: '×',
+      secondRole: 'System Analyst',
+    },
   },
 } satisfies WeddingContent
