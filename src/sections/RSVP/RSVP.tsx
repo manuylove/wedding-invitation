@@ -216,15 +216,22 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
   })
   const isSingleGuestInvitation = invitation?.guests.length === 1
   const hasAttendingGuest = watchedGuests?.some((guest) => guest.attending === true) ?? false
-  const selectedAdultGuests = useMemo(() => {
+  const attendingAdultGuests = useMemo(() => {
     if (!invitation || !watchedGuests) {
       return []
     }
 
-    return invitation.guests.filter((guest, index) => (
-      guest.isAdult && watchedGuests[index]?.attending === true
-    ))
+    return invitation.guests
+      .map((guest, formIndex) => ({
+        guest,
+        formGuest: watchedGuests[formIndex],
+        formIndex,
+      }))
+      .filter(({ guest, formGuest }) => (
+        guest.isAdult && formGuest?.attending === true
+      ))
   }, [invitation, watchedGuests])
+  const hasMultipleAttendingAdults = attendingAdultGuests.length > 1
   const success = submittedResponseType ? successContent[submittedResponseType] : null
 
   useEffect(() => {
@@ -483,41 +490,50 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
                   )}
                 </fieldset>
 
-                {selectedAdultGuests.map((guest) => {
-                  const guestIndex = invitation.guests.findIndex(
-                    (invitationGuest) => invitationGuest.id === guest.id,
-                  )
-                  const selectedAlcohol = watchedGuests?.[guestIndex]?.alcohol ?? []
+                {attendingAdultGuests.length > 0 && (
+                  <fieldset className={styles.fieldset}>
+                    <legend className={styles.legend}>{content.alcoholLabel}</legend>
 
-                  return (
-                    <fieldset className={styles.fieldset} key={guest.id}>
-                      <legend className={styles.legend}>
-                        <span className={styles.guestName}>{guest.firstName}</span>
-                        {content.alcoholLabel}
-                      </legend>
-                      <div className={styles.alcoholGrid}>
-                        {content.alcoholOptions.map((option) => (
-                          <label className={styles.choice} key={`${guest.id}-${option}`}>
-                            <input
-                              checked={selectedAlcohol.includes(option)}
-                              className={styles.control}
-                              onChange={(event) => {
-                                handleAlcoholChange(guestIndex, option, event.target.checked)
-                              }}
-                              type="checkbox"
-                            />
-                            <span className={styles.choiceText}>{option}</span>
-                          </label>
-                        ))}
-                      </div>
-                      {form.formState.errors.guests?.[guestIndex]?.alcohol?.message && (
-                        <p className={styles.error}>
-                          {form.formState.errors.guests[guestIndex]?.alcohol?.message}
-                        </p>
-                      )}
-                    </fieldset>
-                  )
-                })}
+                    <div className={styles.alcoholGuests}>
+                      {attendingAdultGuests.map(({ guest, formIndex, formGuest }) => {
+                        const selectedAlcohol = formGuest?.alcohol ?? []
+
+                        return (
+                          <div className={styles.guestAlcoholGroup} key={guest.id}>
+                            {hasMultipleAttendingAdults && (
+                              <p className={styles.guestName}>{guest.firstName}</p>
+                            )}
+
+                            <div className={styles.alcoholGrid}>
+                              {content.alcoholOptions.map((option) => (
+                                <label className={styles.choice} key={`${guest.id}-${option}`}>
+                                  <input
+                                    checked={selectedAlcohol.includes(option)}
+                                    className={styles.control}
+                                    onChange={(event) => {
+                                      handleAlcoholChange(
+                                        formIndex,
+                                        option,
+                                        event.target.checked,
+                                      )
+                                    }}
+                                    type="checkbox"
+                                  />
+                                  <span className={styles.choiceText}>{option}</span>
+                                </label>
+                              ))}
+                            </div>
+                            {form.formState.errors.guests?.[formIndex]?.alcohol?.message && (
+                              <p className={styles.error}>
+                                {form.formState.errors.guests[formIndex]?.alcohol?.message}
+                              </p>
+                            )}
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </fieldset>
+                )}
 
                 <div className={styles.field}>
                   <label className={styles.label} htmlFor="dietaryRestrictions">
