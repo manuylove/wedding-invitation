@@ -77,13 +77,29 @@ export interface WeddingContent {
     title: string
     description: string
     attendanceLabel: string
+    attendanceHint: string
+    singleAttendanceLabel: string
+    singleAttendanceOptions: {
+      attending: string
+      declined: string
+    }
+    singleAttendanceError: string
     transferLabel: string
+    transferOptions: {
+      required: string
+      notRequired: string
+    }
     alcoholLabel: string
+    alcoholOptions: string[]
     dietaryRestrictionsLabel: string
     dietaryRestrictionsPlaceholder: string
     additionalInfoLabel: string
     additionalInfoPlaceholder: string
     submitLabel: string
+    submittingLabel: string
+    submitError: string
+    invitationMissingTitle: string
+    invitationMissingDescription: string
   }
   success: {
     attending: {
@@ -234,26 +250,51 @@ export const weddingContent = {
     description:
         'Будем благодарны за ответ до 1 сентября. Это очень поможет в подготовке праздника.',
     attendanceLabel: 'Кто будет с нами?',
+    attendanceHint: 'Отметьте всех, кто сможет прийти',
+    singleAttendanceLabel: 'Получится быть с нами?',
+    singleAttendanceOptions: {
+      attending: 'Да, буду рядом',
+      declined: 'К сожалению, не получится',
+    },
+    singleAttendanceError: 'Выберите один из вариантов',
     transferLabel: 'Нужен ли трансфер до площадки?',
+    transferOptions: {
+      required: 'Да, нужен трансфер',
+      notRequired: 'Нет, трансфер не нужен',
+    },
     alcoholLabel: 'Какие предпочтения по алкогольным напиткам?',
+    alcoholOptions: [
+      'Игристое',
+      'Белое вино',
+      'Красное вино',
+      'Водка',
+      'Виски или коньяк',
+      'Без алкоголя',
+    ],
     dietaryRestrictionsLabel: 'Есть ли аллергии или особенности питания?',
     dietaryRestrictionsPlaceholder:
         'Например: аллергия на орехи, не ем рыбу, вегетарианец…',
     additionalInfoLabel: 'Что ещё нам важно знать?',
     additionalInfoPlaceholder: 'Здесь можно оставить комментарий, если это поможет нам лучше подготовиться.',
     submitLabel: 'Отправить ответ',
+    submittingLabel: 'Отправляем…',
+    submitError:
+        'Не получилось отправить ответ. Проверьте соединение и попробуйте ещё раз.',
+    invitationMissingTitle: 'Приглашение не найдено',
+    invitationMissingDescription:
+        'Проверьте ссылку из сообщения с приглашением и откройте страницу ещё раз.',
   },
   success: {
     attending: {
-      title: 'Спасибо ❤️',
+      title: 'Спасибо',
       description: 'Ответ получен. До встречи 3 октября.',
     },
     declined: {
-      title: 'Спасибо ❤️',
+      title: 'Спасибо',
       description:
           'Ответ получен. Очень жаль, что в этот раз не получится увидеться.',
     },
-    handwritten: 'Миша проверил — всё отправилось',
+    handwritten: 'Миша проверил — всё отправилось :)',
   },
   footer: {
     couple: 'Егор & Полина ❤️',
