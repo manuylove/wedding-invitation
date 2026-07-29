@@ -5,6 +5,7 @@ import {
   Footer,
   Hero,
   PersonalMessage,
+  RSVP,
   TenYears,
   Timeline,
   Transfer,
@@ -31,6 +32,11 @@ function App() {
       <Venue content={weddingContent.venue} />
       <Transfer content={weddingContent.transfer} />
       <DressCode content={weddingContent.dressCode} />
+      <RSVP
+        content={weddingContent.rsvp}
+        invitation={invitation}
+        successContent={weddingContent.success}
+      />
       <Footer content={weddingContent.footer} />
     </main>
   )

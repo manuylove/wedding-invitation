@@ -1,0 +1,344 @@
+.section {
+  --rsvp-background: #7a2530;
+  --rsvp-text: var(--color-cotton);
+  --rsvp-muted: rgb(252 250 246 / 74%);
+  --rsvp-soft: rgb(252 250 246 / 58%);
+  --rsvp-line: rgb(252 250 246 / 20%);
+  --rsvp-surface: rgb(252 250 246 / 8%);
+  --rsvp-surface-strong: rgb(252 250 246 / 13%);
+
+  overflow-x: clip;
+  padding-block: clamp(var(--space-20), 10vw, var(--space-32));
+  color: var(--rsvp-text);
+  background:
+    radial-gradient(circle at 18% 12%, rgb(252 250 246 / 5%), transparent 34%),
+    radial-gradient(circle at 86% 10%, rgb(41 39 37 / 10%), transparent 36%),
+    var(--rsvp-background);
+}
+
+.layout,
+.success {
+  width: min(100%, 52rem);
+  margin-inline: auto;
+  display: grid;
+  justify-items: start;
+}
+
+.header {
+  display: grid;
+  justify-items: start;
+}
+
+.title {
+  max-width: 13ch;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--rsvp-text);
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.description {
+  max-width: 39rem;
+  margin: clamp(var(--space-5), 3vw, var(--space-8)) 0 0;
+  color: var(--rsvp-muted);
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.62;
+}
+
+.form {
+  width: 100%;
+  margin-top: clamp(var(--space-10), 6vw, var(--space-16));
+  display: grid;
+  gap: var(--space-8);
+}
+
+.fieldset,
+.field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+  border: 0;
+}
+
+.fieldset {
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--rsvp-line);
+}
+
+.legend,
+.label {
+  padding: 0;
+  color: var(--rsvp-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.legend {
+  padding-right: var(--space-4);
+}
+
+.hint {
+  margin: calc(var(--space-2) * -1) 0 0;
+  color: var(--rsvp-soft);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.optionList,
+.alcoholGrid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.alcoholGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.alcoholGuests {
+  display: grid;
+  gap: clamp(var(--space-8), 5vw, var(--space-12));
+}
+
+.guestAlcoholGroup {
+  min-width: 0;
+  display: grid;
+  gap: clamp(var(--space-4), 2vw, var(--space-6));
+}
+
+.choice {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--rsvp-muted);
+  font-family: var(--font-sans);
+  font-size: clamp(0.96rem, 1vw, 1.02rem);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.control {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--color-cotton);
+  cursor: pointer;
+}
+
+.control:focus-visible,
+.textarea:focus-visible {
+  outline: 2px solid var(--color-cotton);
+  outline-offset: 4px;
+}
+
+.choiceText {
+  min-width: 0;
+}
+
+.guestName {
+  min-width: 0;
+  margin: 0;
+  color: var(--rsvp-soft);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 9rem;
+  resize: vertical;
+  padding: var(--space-4);
+  border: 1px solid rgb(252 250 246 / 34%);
+  border-radius: var(--radius-md);
+  color: var(--rsvp-text);
+  background: var(--rsvp-surface);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.textarea::placeholder {
+  color: rgb(252 250 246 / 42%);
+}
+
+.textarea:focus {
+  border-color: rgb(252 250 246 / 62%);
+  background: var(--rsvp-surface-strong);
+}
+
+.error {
+  margin: 0;
+  color: #ffe1d9;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.submit {
+  width: fit-content;
+  min-width: 13rem;
+  color: var(--rsvp-background);
+  background: var(--color-cotton);
+}
+
+.submit:hover:not(:disabled) {
+  color: var(--rsvp-background);
+  background: var(--color-linen);
+}
+
+.submit:focus-visible {
+  outline-color: var(--color-cotton);
+}
+
+.success {
+  width: min(100%, 64rem);
+  align-content: center;
+}
+
+.successGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(26rem, 1.4fr) minmax(13rem, 0.75fr);
+  align-items: center;
+  column-gap: clamp(var(--space-10), 7vw, var(--space-20));
+}
+
+.textColumn {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+}
+
+.textColumn .description {
+  max-width: 32rem;
+  margin-top: clamp(var(--space-5), 3vw, var(--space-8));
+}
+
+.heart {
+  width: auto;
+  height: 0.82em;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  color: var(--rsvp-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.heart svg {
+  width: auto;
+  height: 100%;
+  display: block;
+}
+
+.successNote {
+  margin: clamp(var(--space-8), 5vw, var(--space-12)) 0 0;
+  color: #f2c9c3;
+}
+
+.imageColumn {
+  min-width: 0;
+  display: flex;
+  align-self: stretch;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.misha {
+  width: clamp(13rem, 18vw, 17rem);
+  height: auto;
+  object-fit: contain;
+  transform: translateY(var(--space-1));
+}
+
+@media (max-width: 900px) {
+  .successGrid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-8);
+  }
+
+  .misha {
+    width: clamp(11rem, 23vw, 14rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: clamp(var(--space-16), 18vw, var(--space-24));
+  }
+
+  .form {
+    gap: var(--space-6);
+  }
+
+  .fieldset {
+    padding-top: var(--space-6);
+  }
+
+  .alcoholGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .successGrid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .textColumn .description {
+    max-width: 100%;
+  }
+
+  .imageColumn {
+    margin-top: clamp(var(--space-4), 6vw, var(--space-6));
+    align-self: auto;
+    justify-content: center;
+  }
+
+  .successNote {
+    font-size: clamp(1.55rem, 6.8vw, 1.9rem);
+  }
+
+  .misha {
+    width: clamp(7.75rem, 35vw, 9.5rem);
+    transform: translateX(-0.4rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: clamp(38px, 11vw, 54px);
+  }
+
+  .legend,
+  .label {
+    font-size: clamp(1.42rem, 7vw, 1.8rem);
+  }
+
+  .submit {
+    width: 100%;
+  }
+}
