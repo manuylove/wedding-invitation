@@ -1,4 +1,10 @@
 .hero {
+  --paper-texture-size: 520px;
+  --paper-texture-opacity: 1;
+  --paper-texture-blend: multiply;
+
+  position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   min-height: 100svh;
   display: flex;
@@ -9,7 +15,23 @@
   background: var(--color-paper);
 }
 
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("../../assets/textures/paper.webp");
+  background-position: top left;
+  background-repeat: repeat;
+  background-size: var(--paper-texture-size);
+  opacity: var(--paper-texture-opacity);
+  mix-blend-mode: var(--paper-texture-blend);
+}
+
 .container {
+  position: relative;
+  z-index: 1;
   width: 100%;
   flex: 1;
   display: flex;
@@ -168,6 +190,10 @@
 }
 
 @media (max-width: 900px) {
+  .hero {
+    --paper-texture-size: 460px;
+  }
+
   .container {
     display: block;
     min-height: 0;
