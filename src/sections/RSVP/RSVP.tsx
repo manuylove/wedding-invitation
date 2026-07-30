@@ -2,11 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm as useReactHookForm, useWatch } from 'react-hook-form'
 import { z } from 'zod'
-import heartIconMarkup from '../../assets/images/heart-thread-outline.svg?raw'
+import heartIconMarkup from '../../assets/graphics/heart-thread-outline.svg?raw'
 import catImage from '../../assets/images/rsvp/cat.webp'
 import type { WeddingContent } from '../../content'
 import type { Guest, Invitation } from '../../invitations/model'
-import { Container } from '../../shared/layout'
+import { Container, PaperSection } from '../../shared/layout'
 import { Button, HandwrittenNote } from '../../shared/ui'
 import styles from './RSVP.module.css'
 
@@ -269,7 +269,7 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
 
   if (!invitation || !defaultValues || invitation.guests.length === 0) {
     return (
-      <section className={styles.section}>
+      <PaperSection className={styles.section} size="info" tone="wine">
         <Container>
           <div className={styles.layout}>
             <header className={styles.header}>
@@ -278,13 +278,13 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
             </header>
           </div>
         </Container>
-      </section>
+      </PaperSection>
     )
   }
 
   if (hasSucceeded && success) {
     return (
-      <section className={styles.section}>
+      <PaperSection className={styles.section} size="info" tone="wine">
         <Container>
           <div className={styles.success}>
             <div className={styles.successGrid}>
@@ -314,7 +314,7 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
             </div>
           </div>
         </Container>
-      </section>
+      </PaperSection>
     )
   }
 
@@ -363,7 +363,7 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
   }
 
   return (
-    <section className={styles.section}>
+    <PaperSection className={styles.section} size="info" tone="wine">
       <Container>
         <div className={styles.layout}>
           <header className={styles.header}>
@@ -577,6 +577,6 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
           </form>
         </div>
       </Container>
-    </section>
+    </PaperSection>
   )
 }

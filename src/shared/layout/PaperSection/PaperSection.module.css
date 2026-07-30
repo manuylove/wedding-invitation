@@ -1,12 +1,36 @@
 .section {
   position: relative;
+  isolation: isolate;
   width: 100%;
   color: var(--section-text);
-  background: var(--section-background);
+  background-color: var(--section-background);
   --section-heading: var(--color-text-primary);
   --section-text: var(--color-text-primary);
   --section-text-secondary: var(--color-text-secondary);
   --section-handwriting: var(--color-thread);
+  --paper-texture-image: url("../../../assets/textures/paper.webp");
+  --paper-texture-size: 520px;
+  --paper-texture-opacity: 1;
+  --paper-texture-blend: multiply;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--paper-texture-image);
+  background-position: top left;
+  background-repeat: repeat;
+  background-size: var(--paper-texture-size);
+  opacity: var(--paper-texture-opacity);
+  mix-blend-mode: var(--paper-texture-blend);
+}
+
+.section > * {
+  position: relative;
+  z-index: 1;
 }
 
 .paper {
@@ -31,6 +55,7 @@
   --section-text: var(--color-cotton);
   --section-text-secondary: rgb(252 250 246 / 72%);
   --section-handwriting: #f2c9c3;
+  --paper-texture-image: url("../../../assets/textures/wine-paper.webp");
 }
 
 .terminal {
@@ -39,6 +64,7 @@
   --section-text: var(--color-terminal-text);
   --section-text-secondary: var(--color-terminal-muted);
   --section-handwriting: var(--color-terminal-text);
+  --paper-texture-opacity: 0;
 }
 
 .chapter {
@@ -56,4 +82,10 @@
 
 .compact {
   padding-block: clamp(64px, 7vw, 96px);
+}
+
+@media (max-width: 48rem) {
+  .section {
+    --paper-texture-size: 460px;
+  }
 }
