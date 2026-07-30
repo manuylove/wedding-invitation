@@ -3,6 +3,7 @@ import { getInvitationFromUrl } from './invitations/lib'
 import {
   DressCode,
   Footer,
+  Gifts,
   Hero,
   PersonalMessage,
   RSVP,
@@ -32,6 +33,7 @@ function App() {
       <Venue content={weddingContent.venue} />
       <Transfer content={weddingContent.transfer} />
       <DressCode content={weddingContent.dressCode} />
+      <Gifts content={weddingContent.gifts} />
       <RSVP
         content={weddingContent.rsvp}
         invitation={invitation}
