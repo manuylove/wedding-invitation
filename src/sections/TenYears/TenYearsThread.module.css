@@ -1,0 +1,49 @@
+.threadLayer {
+  position: absolute;
+  inset: -1px 0 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.desktopSvg,
+.mobileSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--color-thread);
+  pointer-events: none;
+}
+
+.desktopSvg {
+  display: block;
+}
+
+.mobileSvg {
+  display: none;
+}
+
+.threadPath {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 48rem) {
+  .desktopSvg {
+    display: none;
+  }
+
+  .mobileSvg {
+    display: block;
+  }
+
+  .threadPath {
+    stroke-width: 2;
+  }
+}

@@ -2,6 +2,11 @@
   overflow-x: clip;
 }
 
+.content {
+  position: relative;
+  z-index: 2;
+}
+
 .layout {
   width: min(100%, 1080px);
   margin-inline: auto;
