@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" fill="none">
+  <style>
+    .thread {
+      fill: none;
+      stroke: #a52834;
+      stroke-width: 2.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+  </style>
+
+  <path
+    id="ten-years-thread-desktop"
+    class="thread"
+    pathLength="1"
+    d="M1125 0
+       C1125 64 1096 142 1018 196
+       C946 250 847 208 778 260
+       C715 307 724 394 650 435
+       C578 475 482 432 410 479
+       C333 529 346 623 258 667
+       C185 704 74 705 0 760"
+  />
+
+  <defs>
+    <path
+      id="ten-years-thread-mobile"
+      pathLength="1"
+      d="M350 0
+         C350 62 333 139 286 196
+         C242 245 174 225 151 291
+         C128 356 183 408 145 475
+         C111 535 56 560 80 636
+         C99 694 66 792 0 860"
+    />
+  </defs>
+</svg>

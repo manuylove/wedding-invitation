@@ -3,6 +3,7 @@ import tenYearsCouple from '../../assets/images/tenYears/ten-years-couple.webp'
 import { Container, PaperSection } from '../../shared/layout'
 import { HandwrittenNote } from '../../shared/ui'
 import styles from './TenYears.module.css'
+import { TenYearsThread } from './TenYearsThread.tsx';
 
 type TenYearsProps = {
   content: WeddingContent['tenYears']
@@ -11,7 +12,9 @@ type TenYearsProps = {
 export function TenYears({ content }: TenYearsProps) {
   return (
     <PaperSection className={styles.section} size="info" tone="chapter">
-      <Container>
+      <TenYearsThread />
+
+      <Container className={styles.content}>
         <div className={styles.layout}>
           <div className={styles.copy}>
             <div className={styles.storyComposition}>

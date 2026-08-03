@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" fill="none">
+  <style>
+    .thread {
+      fill: none;
+      stroke: #a52834;
+      stroke-width: 2.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+  </style>
+
+  <path
+    id="personal-message-thread-desktop"
+    class="thread"
+    d="M0 72
+       C70 115 170 128 275 128
+       C375 128 475 120 555 155
+       C640 191 690 252 760 300
+       C845 358 930 352 1010 395
+       C1088 437 1125 516 1125 620"
+  />
+
+  <defs>
+    <path
+      id="personal-message-thread-mobile"
+      d="M0 64
+         C42 94 91 111 151 121
+         C217 131 291 118 326 154
+         C360 191 350 246 313 296
+         C278 344 231 398 247 483
+         C267 556 350 609 350 700"
+    />
+  </defs>
+</svg>
