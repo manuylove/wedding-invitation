@@ -310,10 +310,9 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
                     className={styles.misha}
                     decoding="async"
                     height="480"
-                    loading="lazy"
                     src={catImage}
                     width="480"
-                />
+                  />
               </div>
             </div>
           </div>
