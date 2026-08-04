@@ -13,8 +13,7 @@
   color: var(--rsvp-text);
   background:
     radial-gradient(circle at 18% 12%, rgb(252 250 246 / 5%), transparent 34%),
-    radial-gradient(circle at 86% 10%, rgb(41 39 37 / 10%), transparent 36%),
-    var(--rsvp-background);
+    radial-gradient(circle at 86% 10%, rgb(41 39 37 / 10%), transparent 36%), var(--rsvp-background);
 }
 
 .layout,

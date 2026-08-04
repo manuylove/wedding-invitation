@@ -3,8 +3,7 @@
   padding-block: clamp(var(--space-16), 7vw, var(--space-24));
   background:
     radial-gradient(circle at 14% 18%, rgb(252 250 246 / 42%), transparent 32%),
-    radial-gradient(circle at 82% 24%, rgb(215 181 162 / 18%), transparent 36%),
-    var(--color-linen);
+    radial-gradient(circle at 82% 24%, rgb(215 181 162 / 18%), transparent 36%), var(--color-linen);
 }
 
 .content {

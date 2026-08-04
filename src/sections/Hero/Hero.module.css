@@ -16,12 +16,12 @@
 }
 
 .hero::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../../assets/textures/paper.webp");
+  background-image: url('../../assets/textures/paper.webp');
   background-position: top left;
   background-repeat: repeat;
   background-size: var(--paper-texture-size);
@@ -44,8 +44,8 @@
   grid-template-columns: minmax(0, 0.45fr) minmax(320px, 0.55fr);
   grid-template-rows: minmax(0, 1fr) auto;
   grid-template-areas:
-    "content media"
-    "button media";
+    'content media'
+    'button media';
   min-height: 100svh;
   column-gap: clamp(40px, 6vw, 96px);
   row-gap: var(--space-4);
@@ -202,9 +202,9 @@
   .layout {
     grid-template-columns: 1fr;
     grid-template-areas:
-      "content"
-      "media"
-      "button";
+      'content'
+      'media'
+      'button';
     min-height: 0;
     gap: var(--space-10);
     align-items: start;

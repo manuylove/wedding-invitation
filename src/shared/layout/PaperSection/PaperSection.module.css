@@ -8,14 +8,14 @@
   --section-text: var(--color-text-primary);
   --section-text-secondary: var(--color-text-secondary);
   --section-handwriting: var(--color-thread);
-  --paper-texture-image: url("../../../assets/textures/paper.webp");
+  --paper-texture-image: url('../../../assets/textures/paper.webp');
   --paper-texture-size: 520px;
   --paper-texture-opacity: 1;
   --paper-texture-blend: multiply;
 }
 
 .section::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -55,7 +55,7 @@
   --section-text: var(--color-cotton);
   --section-text-secondary: rgb(252 250 246 / 72%);
   --section-handwriting: #f2c9c3;
-  --paper-texture-image: url("../../../assets/textures/wine-paper.webp");
+  --paper-texture-image: url('../../../assets/textures/wine-paper.webp');
 }
 
 .terminal {

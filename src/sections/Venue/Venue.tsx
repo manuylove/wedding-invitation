@@ -61,22 +61,12 @@ export function Venue({ content }: VenueProps) {
             rel="noopener noreferrer"
             target="_blank"
           >
-            <img
-              alt=""
-              aria-hidden="true"
-              className={styles.instagramIcon}
-              src={instagramIcon}
-            />
+            <img alt="" aria-hidden="true" className={styles.instagramIcon} src={instagramIcon} />
             <span>{content.instagramLabel}</span>
           </a>
 
           <div className={styles.meta}>
-            <img
-              alt=""
-              aria-hidden="true"
-              className={styles.locationIcon}
-              src={locationIcon}
-            />
+            <img alt="" aria-hidden="true" className={styles.locationIcon} src={locationIcon} />
             <address>{content.address}</address>
           </div>
 

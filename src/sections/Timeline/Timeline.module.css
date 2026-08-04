@@ -75,7 +75,7 @@
 }
 
 .markerRow::before {
-  content: "";
+  content: '';
   position: absolute;
   z-index: 0;
   top: 50%;
@@ -104,8 +104,7 @@
   border: 1px solid rgb(165 40 52 / 44%);
   border-radius: 50%;
   background:
-    radial-gradient(circle, var(--color-thread) 0 36%, transparent 38%),
-    var(--color-paper);
+    radial-gradient(circle, var(--color-thread) 0 36%, transparent 38%), var(--color-paper);
   transform: translate(-50%, -50%);
 }
 
@@ -197,7 +196,7 @@
   }
 
   .list::before {
-    content: "";
+    content: '';
     position: absolute;
     top: var(--space-2);
     bottom: var(--space-2);

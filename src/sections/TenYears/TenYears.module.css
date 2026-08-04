@@ -104,8 +104,7 @@
   grid-template-rows: minmax(0, 1fr) auto;
   background:
     linear-gradient(135deg, rgb(255 255 255 / 20%), rgb(237 227 215 / 14%)),
-    radial-gradient(circle at 24% 18%, rgb(41 39 37 / 3%), transparent 32%),
-    var(--color-cotton);
+    radial-gradient(circle at 24% 18%, rgb(41 39 37 / 3%), transparent 32%), var(--color-cotton);
   box-shadow:
     0 0.25rem 0.55rem rgb(41 39 37 / 10%),
     0 1.35rem 2.75rem rgb(41 39 37 / 13%);
@@ -113,7 +112,7 @@
 }
 
 .polaroid::before {
-  content: "";
+  content: '';
   position: absolute;
   z-index: 2;
   top: calc(var(--space-5) * -1);
@@ -121,7 +120,12 @@
   width: min(58%, 230px);
   height: calc(var(--space-8) + var(--space-1));
   background:
-    linear-gradient(90deg, rgb(255 255 255 / 28%), rgb(237 227 215 / 48%) 35%, rgb(255 255 255 / 22%)),
+    linear-gradient(
+      90deg,
+      rgb(255 255 255 / 28%),
+      rgb(237 227 215 / 48%) 35%,
+      rgb(255 255 255 / 22%)
+    ),
     repeating-linear-gradient(90deg, rgb(41 39 37 / 6%) 0 1px, transparent 1px 10px),
     rgb(252 250 246 / 74%);
   border: 1px solid rgb(41 39 37 / 9%);

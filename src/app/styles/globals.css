@@ -34,7 +34,9 @@ a {
   color: inherit;
   text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
   text-underline-offset: 0.18em;
-  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    text-decoration-color var(--transition-fast);
 }
 
 a:hover {

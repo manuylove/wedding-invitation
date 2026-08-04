@@ -18,12 +18,7 @@ const sizeClassName: Record<ContainerSize, string> = {
   full: styles.full,
 }
 
-export function Container({
-  children,
-  size = 'default',
-  className,
-  as = 'div',
-}: ContainerProps) {
+export function Container({ children, size = 'default', className, as = 'div' }: ContainerProps) {
   const Component = as as ElementType
 
   return (

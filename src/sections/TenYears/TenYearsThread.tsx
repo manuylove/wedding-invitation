@@ -25,10 +25,7 @@ export function TenYearsThread({ className }: TenYearsThreadProps) {
         preserveAspectRatio="none"
         focusable="false"
       >
-        <path
-          d={desktopPathData}
-          className={styles.threadPath}
-        />
+        <path d={desktopPathData} className={styles.threadPath} />
       </svg>
 
       <svg
@@ -37,10 +34,7 @@ export function TenYearsThread({ className }: TenYearsThreadProps) {
         preserveAspectRatio="none"
         focusable="false"
       >
-        <path
-          d={mobilePathData}
-          className={styles.threadPath}
-        />
+        <path d={mobilePathData} className={styles.threadPath} />
       </svg>
     </div>
   )

@@ -3,7 +3,7 @@ import tenYearsCouple from '../../assets/images/tenYears/ten-years-couple.webp'
 import { Container, PaperSection } from '../../shared/layout'
 import { HandwrittenNote } from '../../shared/ui'
 import styles from './TenYears.module.css'
-import { TenYearsThread } from './TenYearsThread.tsx';
+import { TenYearsThread } from './TenYearsThread.tsx'
 
 type TenYearsProps = {
   content: WeddingContent['tenYears']
