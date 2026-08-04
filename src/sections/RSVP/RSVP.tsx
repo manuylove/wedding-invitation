@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useSubmit } from '@formspree/react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm as useReactHookForm, useWatch } from 'react-hook-form'
 import { z } from 'zod'
@@ -13,7 +14,6 @@ import styles from './RSVP.module.css'
 const FORMSPREE_FORM_ID = 'xeeynzdg'
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xeeynzdg'
 const NO_ALCOHOL_OPTION = 'Без алкоголя'
-const MOCK_SUBMIT_DELAY_MS = 650
 
 type RsvpProps = {
   content: WeddingContent['rsvp']
@@ -191,6 +191,9 @@ function createFormspreePayload({ values, invitation, transferOptions }: Payload
 }
 
 export function RSVP({ content, successContent, invitation }: RsvpProps) {
+  const submitFormspree = useSubmit(FORMSPREE_FORM_ID, {
+    origin: FORMSPREE_ENDPOINT,
+  })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [hasSubmitError, setHasSubmitError] = useState(false)
   const [hasSucceeded, setHasSucceeded] = useState(false)
@@ -330,17 +333,22 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
 
     setIsSubmitting(true)
     setHasSubmitError(false)
-    console.info('RSVP mock submit', {
-      formId: FORMSPREE_FORM_ID,
-      endpoint: FORMSPREE_ENDPOINT,
-      payload: Object.fromEntries(formData.entries()),
-    })
-    await new Promise((resolve) => {
-      window.setTimeout(resolve, MOCK_SUBMIT_DELAY_MS)
-    })
-    setSubmittedResponseType(responseType)
-    setHasSucceeded(true)
-    setIsSubmitting(false)
+
+    try {
+      const result = await submitFormspree(formData)
+
+      if (result.kind === 'success') {
+        setSubmittedResponseType(responseType)
+        setHasSucceeded(true)
+        return
+      }
+
+      setHasSubmitError(true)
+    } catch {
+      setHasSubmitError(true)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const handleAlcoholChange = (guestIndex: number, option: string, checked: boolean) => {
