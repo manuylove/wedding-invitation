@@ -1,7 +1,11 @@
 import type { WeddingContent } from '../../content'
 import type { Invitation } from '../../invitations/model'
-import heroCouple from '../../assets/images/hero/hero-couple.webp'
-import heroCoupleMobile from '../../assets/images/hero/hero-couple-mobile.webp'
+import heroCouple1200 from '../../assets/images/hero/hero-couple-1200.webp'
+import heroCouple1600 from '../../assets/images/hero/hero-couple-1600.webp'
+import heroCouple2000 from '../../assets/images/hero/hero-couple-2000.webp'
+import heroCouplePortrait640 from '../../assets/images/hero/hero-couple-portrait-640.webp'
+import heroCouplePortrait828 from '../../assets/images/hero/hero-couple-portrait-828.webp'
+import heroCouplePortrait1080 from '../../assets/images/hero/hero-couple-portrait-1080.webp'
 import { getInvitationGreeting } from '../../invitations/lib'
 import { Container } from '../../shared/layout'
 import { Button, HandwrittenNote } from '../../shared/ui'
@@ -57,8 +61,16 @@ export function Hero({ content, invitation, nextSectionId }: HeroProps) {
 
           <figure className={styles.media}>
             <picture>
-              <source media="(min-width: 721px)" srcSet={heroCouple} />
-              <source media="(max-width: 720px)" srcSet={heroCoupleMobile} />
+              <source
+                media="(min-width: 901px)"
+                sizes="80vw"
+                srcSet={`${heroCouple1200} 1200w, ${heroCouple1600} 1600w, ${heroCouple2000} 2000w`}
+              />
+              <source
+                media="(max-width: 900px)"
+                sizes="(max-width: 640px) 100vw, 680px"
+                srcSet={`${heroCouplePortrait640} 640w, ${heroCouplePortrait828} 828w, ${heroCouplePortrait1080} 1080w`}
+              />
               <img
                 alt={content.imageAlt}
                 className={styles.image}
@@ -66,7 +78,8 @@ export function Hero({ content, invitation, nextSectionId }: HeroProps) {
                 fetchPriority="high"
                 height="980"
                 loading="eager"
-                src={heroCouple}
+                sizes="80vw"
+                src={heroCouple1600}
                 width="820"
               />
             </picture>

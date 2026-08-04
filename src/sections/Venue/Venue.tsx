@@ -1,8 +1,12 @@
 import type { WeddingContent } from '../../content'
 import instagramIcon from '../../assets/images/venue/instagram_24px.svg'
 import locationIcon from '../../assets/images/venue/location_24px.svg'
-import venueDesktop from '../../assets/images/venue/utes_desktop.webp'
-import venueMobile from '../../assets/images/venue/utes_mobile.webp'
+import venueLandscape1200 from '../../assets/images/venue/utes-landscape-1200.webp'
+import venueLandscape1600 from '../../assets/images/venue/utes-landscape-1600.webp'
+import venueLandscape2000 from '../../assets/images/venue/utes-landscape-2000.webp'
+import venuePortrait640 from '../../assets/images/venue/utes-portrait-640.webp'
+import venuePortrait828 from '../../assets/images/venue/utes-portrait-828.webp'
+import venuePortrait1080 from '../../assets/images/venue/utes-portrait-1080.webp'
 import { Container } from '../../shared/layout'
 import { HandwrittenNote } from '../../shared/ui'
 import styles from './Venue.module.css'
@@ -15,13 +19,23 @@ export function Venue({ content }: VenueProps) {
   return (
     <section className={styles.section} aria-labelledby="venue-title">
       <picture className={styles.background} aria-hidden="true">
-        <source media="(max-width: 768px)" srcSet={venueMobile} />
+        <source
+          media="(max-width: 768px)"
+          sizes="100vw"
+          srcSet={`${venuePortrait640} 640w, ${venuePortrait828} 828w, ${venuePortrait1080} 1080w`}
+        />
+        <source
+          media="(min-width: 769px)"
+          sizes="100vw"
+          srcSet={`${venueLandscape1200} 1200w, ${venueLandscape1600} 1600w, ${venueLandscape2000} 2000w`}
+        />
         <img
           alt=""
           className={styles.image}
           decoding="async"
           loading="lazy"
-          src={venueDesktop}
+          sizes="100vw"
+          src={venueLandscape1600}
         />
       </picture>
 

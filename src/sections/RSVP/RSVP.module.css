@@ -317,6 +317,7 @@
     margin-top: clamp(var(--space-4), 6vw, var(--space-6));
     align-self: auto;
     justify-content: center;
+    min-height: clamp(7.75rem, 35vw, 9.5rem);
   }
 
   .successNote {
@@ -325,6 +326,7 @@
 
   .misha {
     width: clamp(7.75rem, 35vw, 9.5rem);
+    aspect-ratio: 1;
     transform: translateX(-0.4rem);
   }
 }
