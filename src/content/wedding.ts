@@ -262,7 +262,7 @@ export const weddingContent = {
       notRequired: 'Нет, трансфер не нужен',
     },
     alcoholLabel: 'Какие предпочтения по алкогольным напиткам?',
-    alcoholOptions: ['Игристое', 'Виски', 'Белое вино', 'Водка', 'Красное вино', 'Без алкоголя'],
+    alcoholOptions: ['Игристое', 'Белое вино', 'Красное вино', 'Виски', 'Водка', 'Без алкоголя'],
     dietaryRestrictionsLabel: 'Есть ли аллергии или особенности питания?',
     dietaryRestrictionsPlaceholder: 'Например: аллергия на орехи, не ем рыбу, вегетарианец…',
     additionalInfoLabel: 'Что ещё нам важно знать?',
