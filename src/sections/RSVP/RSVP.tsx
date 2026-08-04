@@ -12,7 +12,7 @@ import { Button, HandwrittenNote } from '../../shared/ui'
 import styles from './RSVP.module.css'
 
 const FORMSPREE_FORM_ID = 'xeeynzdg'
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xeeynzdg'
+const FORMSPREE_ORIGIN = 'https://formspree.io'
 const NO_ALCOHOL_OPTION = 'Без алкоголя'
 
 type RsvpProps = {
@@ -192,7 +192,7 @@ function createFormspreePayload({ values, invitation, transferOptions }: Payload
 
 export function RSVP({ content, successContent, invitation }: RsvpProps) {
   const submitFormspree = useSubmit(FORMSPREE_FORM_ID, {
-    origin: FORMSPREE_ENDPOINT,
+    origin: FORMSPREE_ORIGIN,
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [hasSubmitError, setHasSubmitError] = useState(false)
