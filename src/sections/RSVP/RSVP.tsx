@@ -3,7 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm as useReactHookForm, useWatch } from 'react-hook-form'
 import { z } from 'zod'
 import heartIconMarkup from '../../assets/graphics/heart-thread-outline.svg?raw'
-import catImage from '../../assets/images/rsvp/cat.webp'
+import catImage from '../../assets/images/rsvp/cat-480.webp'
 import type { WeddingContent } from '../../content'
 import type { Guest, Invitation } from '../../invitations/model'
 import { Container, PaperSection } from '../../shared/layout'
@@ -307,8 +307,12 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
               <div className={styles.imageColumn}>
                 <img
                 alt="Миша"
-                  className={styles.misha}
-                  src={catImage}
+                    className={styles.misha}
+                    decoding="async"
+                    height="480"
+                    loading="lazy"
+                    src={catImage}
+                    width="480"
                 />
               </div>
             </div>
