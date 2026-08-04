@@ -48,23 +48,14 @@ export function Transfer({ content }: TransferProps) {
               {routePoints.map((point) => (
                 <div className={styles.place} key={`${point.id}-icon`}>
                   <div className={styles.placeIconSlot}>
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      className={styles.placeIcon}
-                      src={point.icon}
-                    />
+                    <img alt="" aria-hidden="true" className={styles.placeIcon} src={point.icon} />
                   </div>
                 </div>
               ))}
             </div>
 
             <div aria-hidden="true" className={styles.routeTrack}>
-              <svg
-                className={styles.routeLine}
-                preserveAspectRatio="none"
-                viewBox="0 0 1000 120"
-              >
+              <svg className={styles.routeLine} preserveAspectRatio="none" viewBox="0 0 1000 120">
                 <path
                   className={styles.desktopPath}
                   d="M 0 60 C 96 42, 170 78, 250 60 S 410 42, 500 60 S 670 78, 750 60 S 904 42, 1000 60"
@@ -82,11 +73,7 @@ export function Transfer({ content }: TransferProps) {
                 <img alt="" className={styles.busIcon} src={busIcon} />
               </span>
               <span className={`${styles.busPosition} ${styles.busReturn}`}>
-                <img
-                  alt=""
-                  className={`${styles.busIcon} ${styles.busReturnIcon}`}
-                  src={busIcon}
-                />
+                <img alt="" className={`${styles.busIcon} ${styles.busReturnIcon}`} src={busIcon} />
               </span>
             </div>
 

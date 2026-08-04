@@ -177,7 +177,9 @@ function createFormspreePayload({ values, invitation, transferOptions }: Payload
   formData.set('invitation', invitationName)
   formData.set(
     'attendance',
-    attendingGuests.length > 0 ? attendingGuests.map((guest) => guest.firstName).join(', ') : 'Никто',
+    attendingGuests.length > 0
+      ? attendingGuests.map((guest) => guest.firstName).join(', ')
+      : 'Никто',
   )
   formData.set('transfer', values.transfer ? transferOptions[values.transfer] : '—')
   formData.set('alcohol', alcoholLines.length > 0 ? alcoholLines.join('\n') : '—')
@@ -194,11 +196,10 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
   const [hasSucceeded, setHasSucceeded] = useState(false)
   const [submittedResponseType, setSubmittedResponseType] = useState<ResponseType | null>(null)
   const schema = useMemo(
-    () => (
+    () =>
       invitation
         ? createRsvpSchema(invitation, content.alcoholOptions, content.singleAttendanceError)
-        : null
-    ),
+        : null,
     [content.alcoholOptions, content.singleAttendanceError, invitation],
   )
   const defaultValues = useMemo(
@@ -227,9 +228,7 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
         formGuest: watchedGuests[formIndex],
         formIndex,
       }))
-      .filter(({ guest, formGuest }) => (
-        guest.isAdult && formGuest?.attending === true
-      ))
+      .filter(({ guest, formGuest }) => guest.isAdult && formGuest?.attending === true)
   }, [invitation, watchedGuests])
   const hasMultipleAttendingAdults = attendingAdultGuests.length > 1
   const success = submittedResponseType ? successContent[submittedResponseType] : null
@@ -306,13 +305,13 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
 
               <div className={styles.imageColumn}>
                 <img
-                alt="Миша"
-                    className={styles.misha}
-                    decoding="async"
-                    height="480"
-                    src={catImage}
-                    width="480"
-                  />
+                  alt="Миша"
+                  className={styles.misha}
+                  decoding="async"
+                  height="480"
+                  src={catImage}
+                  width="480"
+                />
               </div>
             </div>
           </div>
@@ -351,10 +350,7 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
     if (checked && option === NO_ALCOHOL_OPTION) {
       nextAlcohol = [NO_ALCOHOL_OPTION]
     } else if (checked) {
-      nextAlcohol = [
-        ...currentAlcohol.filter((value) => value !== NO_ALCOHOL_OPTION),
-        option,
-      ]
+      nextAlcohol = [...currentAlcohol.filter((value) => value !== NO_ALCOHOL_OPTION), option]
     } else {
       nextAlcohol = currentAlcohol.filter((value) => value !== option)
     }
@@ -472,9 +468,7 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
                         value="required"
                         {...form.register('transfer')}
                       />
-                      <span className={styles.choiceText}>
-                        {content.transferOptions.required}
-                      </span>
+                      <span className={styles.choiceText}>{content.transferOptions.required}</span>
                     </label>
                     <label className={styles.choice}>
                       <input
@@ -514,11 +508,7 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
                                     checked={selectedAlcohol.includes(option)}
                                     className={styles.control}
                                     onChange={(event) => {
-                                      handleAlcoholChange(
-                                        formIndex,
-                                        option,
-                                        event.target.checked,
-                                      )
+                                      handleAlcoholChange(formIndex, option, event.target.checked)
                                     }}
                                     type="checkbox"
                                   />
@@ -566,15 +556,9 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
               />
             </div>
 
-            {hasSubmitError && (
-              <p className={styles.error}>{content.submitError}</p>
-            )}
+            {hasSubmitError && <p className={styles.error}>{content.submitError}</p>}
 
-            <Button
-              className={styles.submit}
-              disabled={isSubmitting}
-              type="submit"
-            >
+            <Button className={styles.submit} disabled={isSubmitting} type="submit">
               {isSubmitting ? content.submittingLabel : content.submitLabel}
             </Button>
           </form>

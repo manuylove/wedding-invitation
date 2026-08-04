@@ -28,11 +28,7 @@ export function Timeline({ content }: TimelineProps) {
             <li className={styles.item} key={`${item.time}-${item.title}`}>
               <time className={styles.time}>{item.time}</time>
               <div className={styles.iconSlot} aria-hidden="true">
-                <img
-                  alt=""
-                  className={styles.icon}
-                  src={eventIcons[index]}
-                />
+                <img alt="" className={styles.icon} src={eventIcons[index]} />
               </div>
               <div className={styles.markerRow} aria-hidden="true">
                 <span className={styles.marker} />
@@ -49,12 +45,7 @@ export function Timeline({ content }: TimelineProps) {
                 </div>
                 <p className={styles.description}>{item.description}</p>
                 {item.handwritten ? (
-                  <div
-                    className={clsx(
-                      styles.noteWrapper,
-                      index === 1 && styles.noteWrapperLong,
-                    )}
-                  >
+                  <div className={clsx(styles.noteWrapper, index === 1 && styles.noteWrapperLong)}>
                     <HandwrittenNote
                       as="div"
                       className={styles.note}

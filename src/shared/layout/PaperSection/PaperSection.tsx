@@ -2,13 +2,7 @@ import type { ElementType, ReactNode } from 'react'
 import clsx from 'clsx'
 import styles from './PaperSection.module.css'
 
-export type PaperTone =
-  | 'paper'
-  | 'cotton'
-  | 'linen'
-  | 'chapter'
-  | 'wine'
-  | 'terminal'
+export type PaperTone = 'paper' | 'cotton' | 'linen' | 'chapter' | 'wine' | 'terminal'
 
 export type SectionSize = 'chapter' | 'story' | 'info' | 'compact'
 

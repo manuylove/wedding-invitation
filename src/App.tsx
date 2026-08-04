@@ -24,10 +24,7 @@ function App() {
         invitation={invitation}
         nextSectionId={PERSONAL_MESSAGE_SECTION_ID}
       />
-      <PersonalMessage
-        content={weddingContent.personalMessage}
-        id={PERSONAL_MESSAGE_SECTION_ID}
-      />
+      <PersonalMessage content={weddingContent.personalMessage} id={PERSONAL_MESSAGE_SECTION_ID} />
       <TenYears content={weddingContent.tenYears} />
       <Timeline content={weddingContent.timeline} />
       <Venue content={weddingContent.venue} />

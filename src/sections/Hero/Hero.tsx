@@ -19,8 +19,7 @@ type HeroProps = {
   nextSectionId: string
 }
 
-const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function Hero({ content, invitation, nextSectionId }: HeroProps) {
   const handleOpenInvitation = () => {
@@ -35,9 +34,7 @@ export function Hero({ content, invitation, nextSectionId }: HeroProps) {
       <Container className={styles.container} size="large">
         <div className={styles.layout}>
           <div className={styles.content}>
-            <p className={styles.greeting}>
-              {getInvitationGreeting(invitation, content)}
-            </p>
+            <p className={styles.greeting}>{getInvitationGreeting(invitation, content)}</p>
             <h1 className={styles.title} id="hero-title">
               <span>{content.firstName}</span>
               <span className={styles.ampersand}>{content.ampersand}</span>

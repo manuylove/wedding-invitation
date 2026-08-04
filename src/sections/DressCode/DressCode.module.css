@@ -2,8 +2,7 @@
   overflow-x: clip;
   background:
     radial-gradient(circle at 12% 8%, rgb(237 227 215 / 42%), transparent 30%),
-    radial-gradient(circle at 82% 16%, rgb(215 181 162 / 16%), transparent 34%),
-    var(--color-paper);
+    radial-gradient(circle at 82% 16%, rgb(215 181 162 / 16%), transparent 34%), var(--color-paper);
 }
 
 .layout {
@@ -80,26 +79,21 @@
   border-radius: 50%;
   background:
     radial-gradient(circle at 36% 28%, rgb(252 250 246 / 5%), transparent 48%),
-    radial-gradient(circle at 68% 72%, rgb(41 39 37 / 4%), transparent 54%),
-    var(--swatch-color);
+    radial-gradient(circle at 68% 72%, rgb(41 39 37 / 4%), transparent 54%), var(--swatch-color);
   box-shadow:
     0 0.2rem 0.45rem rgb(41 39 37 / 6%),
     0 0.8rem 1.5rem rgb(41 39 37 / 5%);
 }
 
 .swatch::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
   background:
     radial-gradient(circle at 30% 25%, rgb(252 250 246 / 5%), transparent 48%),
     radial-gradient(circle at 72% 76%, rgb(41 39 37 / 3.5%), transparent 52%),
-    repeating-linear-gradient(
-      105deg,
-      rgb(252 250 246 / 4%) 0 1px,
-      transparent 1px 10px
-    );
+    repeating-linear-gradient(105deg, rgb(252 250 246 / 4%) 0 1px, transparent 1px 10px);
   opacity: 0.08;
   pointer-events: none;
 }
