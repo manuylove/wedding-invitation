@@ -1,73 +1,83 @@
-# React + TypeScript + Vite
+# Wedding Invitation
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal wedding invitation website for Egor & Polina.
 
-Currently, two official plugins are available:
+The project is built as a custom one-page invitation with guest personalization, wedding day details, dress code, transfer information and RSVP.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Live demo
 
-## React Compiler
+https://manuylove.github.io/wedding-invitation/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## About
 
-## Expanding the ESLint configuration
+This project is a personal digital wedding invitation for Egor & Polina, designed as a modern one-page website with guest personalization and RSVP functionality.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+The visual language combines editorial typography, paper-inspired textures, photography and subtle red-thread details used in selected sections of the invitation.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The site includes:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- personalized invitations via URL parameters
+- wedding day timeline
+- venue information
+- organized transfer details
+- dress code palette
+- gift information
+- RSVP form
+- separate success states for attending and declined guests
+- responsive layouts for desktop, tablet and mobile
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tech stack
+
+- React
+- TypeScript
+- Vite
+- React Hook Form
+- Zod
+- Formspree
+- CSS Modules
+- ESLint
+- Prettier
+- GitHub Pages
+- GitHub Actions
+
+## Personalization
+
+Invitations can be personalized using the `invite` query parameter.
+
+Example:
+
+```text
+https://manuylove.github.io/wedding-invitation/?invite=ksenia
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Guest data determines the personalized greeting and RSVP configuration.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## RSVP
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The RSVP form supports predefined guests from an invitation and collects:
+
+* attendance
+* transfer requirements
+* alcohol preferences
+* dietary restrictions
+* additional comments
+
+Form submissions are handled through Formspree.
+
+## Deployment
+
+The site is deployed to GitHub Pages using GitHub Actions.
+
+Production URL:
+
+```text
+https://manuylove.github.io/wedding-invitation/
 ```
+
+## Authors
+
+**Polina** — Frontend Developer
+
+**Egor** — System Analyst
+
+Made with ❤️ for 03.10.2026.
