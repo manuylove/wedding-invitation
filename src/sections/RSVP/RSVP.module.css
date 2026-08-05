@@ -161,7 +161,7 @@
 }
 
 .visualControl::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 50%;
   left: 50%;
@@ -171,11 +171,11 @@
     transform var(--transition-fast);
 }
 
-.control[type="radio"] + .visualControl {
+.control[type='radio'] + .visualControl {
   border-radius: 50%;
 }
 
-.control[type="checkbox"] + .visualControl::after {
+.control[type='checkbox'] + .visualControl::after {
   width: 10px;
   height: 8px;
   background-color: currentColor;
@@ -191,7 +191,7 @@
   transform-origin: 50% 50%;
 }
 
-.control[type="radio"] + .visualControl::after {
+.control[type='radio'] + .visualControl::after {
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -208,11 +208,11 @@
   opacity: 1;
 }
 
-.control[type="checkbox"]:checked + .visualControl::after {
+.control[type='checkbox']:checked + .visualControl::after {
   transform: translate(-50%, -50%) scale(1);
 }
 
-.control[type="radio"]:checked + .visualControl::after {
+.control[type='radio']:checked + .visualControl::after {
   transform: translate(-50%, -50%) scale(1);
 }
 
