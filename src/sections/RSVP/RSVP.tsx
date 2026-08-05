@@ -411,6 +411,7 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
                       type="radio"
                       value="attending"
                     />
+                    <span className={styles.visualControl} aria-hidden="true" />
                     <span className={styles.choiceText}>
                       {content.singleAttendanceOptions.attending}
                     </span>
@@ -430,6 +431,7 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
                       type="radio"
                       value="declined"
                     />
+                    <span className={styles.visualControl} aria-hidden="true" />
                     <span className={styles.choiceText}>
                       {content.singleAttendanceOptions.declined}
                     </span>
@@ -454,6 +456,7 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
                         type="checkbox"
                         {...form.register(`guests.${index}.attending`)}
                       />
+                      <span className={styles.visualControl} aria-hidden="true" />
                       <span className={styles.choiceText}>{guest.firstName}</span>
                     </label>
                   ))}
@@ -476,6 +479,7 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
                         value="required"
                         {...form.register('transfer')}
                       />
+                      <span className={styles.visualControl} aria-hidden="true" />
                       <span className={styles.choiceText}>{content.transferOptions.required}</span>
                     </label>
                     <label className={styles.choice}>
@@ -485,6 +489,7 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
                         value="notRequired"
                         {...form.register('transfer')}
                       />
+                      <span className={styles.visualControl} aria-hidden="true" />
                       <span className={styles.choiceText}>
                         {content.transferOptions.notRequired}
                       </span>
@@ -520,6 +525,7 @@ export function RSVP({ content, successContent, invitation }: RsvpProps) {
                                     }}
                                     type="checkbox"
                                   />
+                                  <span className={styles.visualControl} aria-hidden="true" />
                                   <span className={styles.choiceText}>{option}</span>
                                 </label>
                               ))}

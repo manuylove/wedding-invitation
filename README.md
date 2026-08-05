@@ -56,11 +56,11 @@ Guest data determines the personalized greeting and RSVP configuration.
 
 The RSVP form supports predefined guests from an invitation and collects:
 
-* attendance
-* transfer requirements
-* alcohol preferences
-* dietary restrictions
-* additional comments
+- attendance
+- transfer requirements
+- alcohol preferences
+- dietary restrictions
+- additional comments
 
 Form submissions are handled through Formspree.
 
